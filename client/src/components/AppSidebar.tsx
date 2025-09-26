@@ -19,6 +19,7 @@ import {
   Shield,
   Activity,
   Map,
+  Monitor,
   AlertTriangle,
   BarChart3,
   Settings,
@@ -42,6 +43,13 @@ const menuItems: MenuItem[] = [
     title: "Dashboard",
     url: "/",
     icon: Activity,
+  },
+  {
+    title: "Digital Signage",
+    url: "/digital-signage",
+    icon: Monitor,
+    badge: "New",
+    badgeVariant: "default"
   },
   {
     title: "City Map",
