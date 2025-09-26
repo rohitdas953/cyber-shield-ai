@@ -146,8 +146,17 @@ export default function IncidentResponse() {
   };
 
   const togglePlaybook = () => {
-    setPlaybookRunning(!playbookRunning);
-    console.log(playbookRunning ? 'Pausing incident response playbook' : 'Starting incident response playbook');
+    const newRunningState = !playbookRunning;
+    setPlaybookRunning(newRunningState);
+    
+    if (newRunningState) {
+      console.log('🚀 Starting CyberShieldAI incident response playbook...');
+      console.log('🛡️ Automated threat response activated');
+      console.log('📋 Following security protocol checklist');
+    } else {
+      console.log('⏸️ Pausing incident response playbook');
+      console.log('🔄 Manual intervention mode enabled');
+    }
   };
 
   return (

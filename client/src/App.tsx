@@ -12,6 +12,8 @@ import ThreatDetection from "@/pages/ThreatDetection";
 import Analytics from "@/pages/Analytics";
 import IncidentResponse from "@/pages/IncidentResponse";
 import Settings from "@/pages/Settings";
+import WebcamDemo from "@/pages/WebcamDemo";
+import SystemTest from "@/pages/SystemTest";
 import NotFound from "@/pages/not-found";
 import { Button } from "@/components/ui/button";
 import { Moon, Sun } from "lucide-react";
@@ -26,6 +28,8 @@ function Router() {
       <Route path="/threats" component={ThreatDetection} />
       <Route path="/analytics" component={Analytics} />
       <Route path="/incidents" component={IncidentResponse} />
+      <Route path="/webcam-demo" component={WebcamDemo} />
+      <Route path="/system-test" component={SystemTest} />
       <Route path="/settings" component={Settings} />
       <Route component={NotFound} />
     </Switch>
@@ -36,8 +40,10 @@ function ThemeToggle() {
   const [darkMode, setDarkMode] = useState(true);
 
   const toggleTheme = () => {
-    setDarkMode(!darkMode);
+    const newDarkMode = !darkMode;
+    setDarkMode(newDarkMode);
     document.documentElement.classList.toggle('dark');
+    console.log(`🌓 Theme toggled: ${newDarkMode ? 'Dark' : 'Light'} mode activated`);
   };
 
   return (

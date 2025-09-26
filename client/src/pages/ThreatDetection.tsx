@@ -98,7 +98,11 @@ export default function ThreatDetection() {
         <div className="flex items-center gap-4">
           <Button
             variant={analysisMode === 'realtime' ? "default" : "outline"}
-            onClick={() => setAnalysisMode('realtime')}
+            onClick={() => {
+              setAnalysisMode('realtime');
+              console.log('🔴 Switched to Real-time threat analysis mode');
+              console.log('⚡ Live monitoring activated');
+            }}
             data-testid="button-realtime-analysis"
           >
             <Activity className="w-4 h-4 mr-2" />
@@ -106,7 +110,11 @@ export default function ThreatDetection() {
           </Button>
           <Button
             variant={analysisMode === 'historical' ? "default" : "outline"}
-            onClick={() => setAnalysisMode('historical')}
+            onClick={() => {
+              setAnalysisMode('historical');
+              console.log('📊 Switched to Historical threat analysis mode');
+              console.log('🔍 Analyzing past security data');
+            }}
             data-testid="button-historical-analysis"
           >
             <Clock className="w-4 h-4 mr-2" />
@@ -139,7 +147,13 @@ export default function ThreatDetection() {
                   key={model.name}
                   whileHover={{ scale: 1.02 }}
                   className="cursor-pointer"
-                  onClick={() => setSelectedModel(model)}
+                  onClick={() => {
+                    setSelectedModel(model);
+                    console.log(`🤖 AI Model selected: ${model.name}`);
+                    console.log(`📊 Model type: ${model.type}`);
+                    console.log(`📈 Accuracy: ${model.accuracy}%`);
+                    console.log(`⚡ Status: ${model.status}`);
+                  }}
                 >
                   <Card className={`hover-elevate ${selectedModel?.name === model.name ? 'ring-2 ring-primary' : ''}`}>
                     <CardContent className="p-6">
@@ -338,7 +352,11 @@ export default function ThreatDetection() {
                     <Button 
                       size="sm" 
                       variant="outline" 
-                      onClick={() => setScanIntensity(25)}
+                      onClick={() => {
+                        setScanIntensity(25);
+                        console.log('🔍 Scan intensity set to Light (25%)');
+                        console.log('⚡ Quick scan mode activated');
+                      }}
                       data-testid="button-scan-light"
                     >
                       Light
@@ -346,7 +364,11 @@ export default function ThreatDetection() {
                     <Button 
                       size="sm" 
                       variant="outline" 
-                      onClick={() => setScanIntensity(75)}
+                      onClick={() => {
+                        setScanIntensity(75);
+                        console.log('🔍 Scan intensity set to Deep (75%)');
+                        console.log('🕵️ Thorough analysis mode activated');
+                      }}
                       data-testid="button-scan-deep"
                     >
                       Deep
@@ -354,7 +376,12 @@ export default function ThreatDetection() {
                     <Button 
                       size="sm" 
                       variant="outline" 
-                      onClick={() => setScanIntensity(100)}
+                      onClick={() => {
+                        setScanIntensity(100);
+                        console.log('🔍 Scan intensity set to Aggressive (100%)');
+                        console.log('🚀 Maximum forensic analysis mode activated');
+                        console.log('⚠️ High resource usage mode');
+                      }}
                       data-testid="button-scan-aggressive"
                     >
                       Aggressive

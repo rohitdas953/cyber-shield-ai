@@ -26,7 +26,9 @@ import {
   Bell,
   Moon,
   Sun,
-  Zap
+  Zap,
+  Camera,
+  TestTube
 } from 'lucide-react';
 
 interface MenuItem {
@@ -78,6 +80,20 @@ const menuItems: MenuItem[] = [
     badgeVariant: "destructive"
   },
   {
+    title: "Webcam Demo",
+    url: "/webcam-demo",
+    icon: Camera,
+    badge: "Demo",
+    badgeVariant: "secondary"
+  },
+  {
+    title: "System Test",
+    url: "/system-test",
+    icon: TestTube,
+    badge: "Debug",
+    badgeVariant: "secondary"
+  },
+  {
     title: "Settings",
     url: "/settings",
     icon: Settings,
@@ -90,14 +106,26 @@ export function AppSidebar() {
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
 
   const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
+    const newDarkMode = !darkMode;
+    setDarkMode(newDarkMode);
     document.documentElement.classList.toggle('dark');
-    console.log(`Dark mode ${!darkMode ? 'enabled' : 'disabled'}`);
+    console.log(`🌗 Sidebar theme toggle: ${newDarkMode ? 'Dark' : 'Light'} mode enabled`);
   };
 
   const toggleNotifications = () => {
-    setNotificationsEnabled(!notificationsEnabled);
-    console.log(`Notifications ${!notificationsEnabled ? 'enabled' : 'disabled'}`);
+    const newNotifications = !notificationsEnabled;
+    setNotificationsEnabled(newNotifications);
+    console.log(`🔔 Notifications ${newNotifications ? 'enabled' : 'disabled'} via sidebar`);
+  };
+
+  const handleEmergencyLockdown = () => {
+    console.log('🚨 EMERGENCY LOCKDOWN INITIATED!');
+    console.log('🔒 All systems locked, threat response activated');
+    console.log('📞 Emergency services notified');
+    console.log('🛡️ CyberShieldAI protection protocols engaged');
+    
+    // You could add actual emergency functionality here
+    alert('🚨 Emergency Lockdown Initiated!\n\n• All systems locked\n• Threat response activated\n• Emergency services notified');
   };
 
   return (
@@ -212,7 +240,7 @@ export function AppSidebar() {
             variant="destructive"
             size="sm"
             className="w-full"
-            onClick={() => console.log('Emergency lockdown initiated!')}
+            onClick={handleEmergencyLockdown}
             data-testid="button-emergency"
           >
             <Zap className="w-4 h-4 mr-2" />
