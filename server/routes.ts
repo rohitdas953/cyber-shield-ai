@@ -39,9 +39,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       const isCompromised = sign.status === 'hacked';
-      const suspiciousContent = sign.content.toLowerCase().includes('hacked') || 
-                               sign.content.toLowerCase().includes('compromised') ||
-                               sign.content.toLowerCase().includes('malware');
+      const content = sign.content || '';
+      const suspiciousContent = content.toLowerCase().includes('hacked') || 
+                               content.toLowerCase().includes('compromised') ||
+                               content.toLowerCase().includes('malware');
       
       res.json({
         signId: sign.id,
@@ -64,9 +65,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const signs = await storage.getAllDigitalSigns();
       const securityStatus = signs.map(sign => {
         const isCompromised = sign.status === 'hacked';
-        const suspiciousContent = sign.content.toLowerCase().includes('hacked') || 
-                                 sign.content.toLowerCase().includes('compromised') ||
-                                 sign.content.toLowerCase().includes('malware');
+        const content = sign.content || '';
+        const suspiciousContent = content.toLowerCase().includes('hacked') || 
+                                 content.toLowerCase().includes('compromised') ||
+                                 content.toLowerCase().includes('malware');
         
         return {
           signId: sign.id,
@@ -75,7 +77,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           isCompromised,
           status: sign.status,
           riskLevel: isCompromised ? 'high' : suspiciousContent ? 'medium' : 'low',
-          lastUpdate: sign.lastUpdate
+          lastUpdate: sign.lastUpdate,
+          currentContent: sign.content
         };
       });
       

@@ -7,6 +7,11 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import Dashboard from "@/pages/Dashboard";
 import DigitalSignage from "@/pages/DigitalSignage";
+import CityMap from "@/pages/CityMap";
+import ThreatDetection from "@/pages/ThreatDetection";
+import Analytics from "@/pages/Analytics";
+import IncidentResponse from "@/pages/IncidentResponse";
+import Settings from "@/pages/Settings";
 import NotFound from "@/pages/not-found";
 import { Button } from "@/components/ui/button";
 import { Moon, Sun } from "lucide-react";
@@ -17,11 +22,11 @@ function Router() {
     <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/digital-signage" component={DigitalSignage} />
-      <Route path="/map" component={Dashboard} />
-      <Route path="/threats" component={Dashboard} />
-      <Route path="/analytics" component={Dashboard} />
-      <Route path="/incidents" component={Dashboard} />
-      <Route path="/settings" component={Dashboard} />
+      <Route path="/map" component={CityMap} />
+      <Route path="/threats" component={ThreatDetection} />
+      <Route path="/analytics" component={Analytics} />
+      <Route path="/incidents" component={IncidentResponse} />
+      <Route path="/settings" component={Settings} />
       <Route component={NotFound} />
     </Switch>
   );

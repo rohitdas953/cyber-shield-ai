@@ -38,10 +38,8 @@ export default function DigitalSignageSystem() {
   // Mutation to update sign status
   const updateStatusMutation = useMutation({
     mutationFn: async ({ id, status, content }: { id: string; status: string; content?: string }) => {
-      return apiRequest(`/api/digital-signs/${id}/status`, {
-        method: 'POST',
-        body: { status, content },
-      });
+      const response = await apiRequest('POST', `/api/digital-signs/${id}/status`, { status, content });
+      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/digital-signs'] });

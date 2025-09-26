@@ -3,6 +3,7 @@ import SmartCityMap from '@/components/SmartCityMap';
 import ThreatDetectionCard from '@/components/ThreatDetectionCard';
 import StatsOverview from '@/components/StatsOverview';
 import IncidentResponsePanel from '@/components/IncidentResponsePanel';
+import DigitalSignageMonitor from '@/components/DigitalSignageMonitor';
 
 // todo: remove mock functionality - replace with real-time API data
 const mockStats = {
@@ -111,6 +112,7 @@ export default function Dashboard() {
         <div className="space-y-8">
           <SmartCityMap />
           <ThreatDetectionCard threats={mockThreats} />
+          <DigitalSignageMonitor />
         </div>
 
         {/* Right Column - Incident Response */}
