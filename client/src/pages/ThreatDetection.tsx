@@ -150,7 +150,6 @@ export default function ThreatDetection() {
                   onClick={() => {
                     setSelectedModel(model);
                     console.log(`🤖 AI Model selected: ${model.name}`);
-                    console.log(`📊 Model type: ${model.type}`);
                     console.log(`📈 Accuracy: ${model.accuracy}%`);
                     console.log(`⚡ Status: ${model.status}`);
                   }}
